@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#76594d"><meta name="description" content="Dose Dupla — organização e cuidado na maternidade gemelar">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>Dose Dupla — Maternidade Gemelar</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="brand">Dose Dupla</div><div class="subbrand">MATERNIDADE GEMELAR</div></div>
+  <button class="iconbtn" id="settingsBtn" aria-label="Configurações">⚙</button>
+</header>
+<main id="app">
+  <section class="welcome card">
+    <div><div class="eyebrow">BEM-VINDA</div><h1>Dois bebês, uma rotina. 🤍</h1><p>Um pouquinho mais de organização para o seu dia.</p></div>
+    <div class="babies"><span>👶🏻 <b>Rodrigo</b></span><span>👶🏻 <b>Rafael</b></span></div>
+  </section>
+  <section class="sectionhead"><div><h2>O que você precisa?</h2><p>Escolha uma área para registrar.</p></div></section>
+  <section class="modules" id="modules">
+    <button class="module" data-page="feeding"><span class="emoji">🍼</span><b>Mamadas</b><small>Horários e quantidades</small></button>
+    <button class="module" data-page="diapers"><span class="emoji">🧷</span><b>Fraldas</b><small>Xixi e cocô</small></button>
+    <button class="module" data-page="sleep"><span class="emoji">🌙</span><b>Sono</b><small>Descanso dos bebês</small></button>
+    <button class="module" data-page="meds"><span class="emoji">💊</span><b>Medicações</b><small>Nome e horário</small></button>
+    <button class="module" data-page="health"><span class="emoji">🩺</span><b>Saúde e consultas</b><small>Acompanhamento</small></button>
+    <button class="module" data-page="notes"><span class="emoji">📝</span><b>Anotações</b><small>Registros e lembretes</small></button>
+  </section>
+  <section class="card recent"><div class="row between"><h2>Últimos registros</h2><button class="textbtn" id="allHistory">Ver histórico</button></div><div id="recentList" class="muted">Seus registros aparecerão aqui.</div></section>
+  <footer>Dose Dupla · Cuidar de dois com mais leveza</footer>
+</main>
+<main id="page" class="hidden"></main>
+<nav class="bottomnav"><button id="homeBtn" class="active">⌂<small>Início</small></button><button id="historyBtn">▤<small>Histórico</small></button><button id="settingsNav">⚙<small>Ajustes</small></button></nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
