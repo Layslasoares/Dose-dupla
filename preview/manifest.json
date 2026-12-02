@@ -1,0 +1,17 @@
+{
+  "name": "Dose Dupla — Versão de teste",
+  "short_name": "Dose Dupla Teste",
+  "description": "Organização e cuidado na maternidade gemelar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#76594d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
