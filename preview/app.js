@@ -64,7 +64,7 @@ recordHTML=function(r){return oldRecordHTML(r)+`<div class="recordactions"><butt
 const oldHistory=history;
 history=function(){oldHistory();bindRecordActions()};
 
-$(".module").forEach(b=>b.onclick=()=>({feeding,diapers,sleep,meds,health,notes,profile,reminders:remindersPage,vaccines,documents:documentsPage}[b.dataset.page])());
+$$(".module").forEach(b=>b.onclick=()=>({feeding,diapers,sleep,meds,health,notes,profile,reminders:remindersPage,vaccines,documents:documentsPage}[b.dataset.page])());
 $("#settingsBtn").onclick=settings;$("#settingsNav").onclick=settings;$("#homeBtn").onclick=showHome;$("#historyBtn").onclick=history;$("#allHistory").onclick=history;
 applyTheme();renderRecent();if(prefs.motherName)$("#app .eyebrow").textContent="BEM-VINDA, "+prefs.motherName.toUpperCase();
 // Service worker desativado na prévia para evitar conflito com o cache da versão principal.
