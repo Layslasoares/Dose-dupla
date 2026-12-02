@@ -10,6 +10,20 @@ const palette={
 const base={children:[{id:"r",name:"Rodrigo"},{id:"f",name:"Rafael"}],theme:"Clássico",records:[],reminders:[],caregiver:""};
 let state;
 try{state=Object.assign({},base,JSON.parse(localStorage.getItem("dd20_clean")||"{}"))}catch{state={...base}}
+if(!localStorage.getItem("dd20_clean")){
+  try{
+    const previous=JSON.parse(localStorage.getItem("dd2_state")||"null");
+    if(previous){
+      state.children=Array.isArray(previous.children)&&previous.children.length?previous.children:base.children;
+      state.theme=previous.theme||base.theme;
+      state.records=(previous.records||[]).map(r=>({...r,child:r.child||null,when:r.when||r.created}));
+      state.reminders=previous.reminders||[];
+    }else{
+      const legacy=JSON.parse(localStorage.getItem("dd_records")||"[]");
+      if(Array.isArray(legacy))state.records=legacy.map(r=>({id:String(r.id||Date.now()+Math.random()),type:r.type,child:r.baby==="Rodrigo"?"r":r.baby==="Rafael"?"f":null,created:r.created||now(),when:r.created||now(),ml:Number(r.consumed??r.ml??0),kind:r.kind,note:r.notes||r.note,start:r.start,end:r.end,med:r.name||r.med,time:r.time,label:r.name||r.label,notes:r.notes,text:r.text}));
+    }
+  }catch{}
+}
 if(!state.children?.length)state.children=base.children;
 state.records=Array.isArray(state.records)?state.records:[];
 state.reminders=Array.isArray(state.reminders)?state.reminders:[];
