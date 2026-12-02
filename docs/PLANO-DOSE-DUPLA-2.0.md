@@ -32,7 +32,9 @@ Princípios de experiência:
 - Registrar data e horário.
 - Registrar somente a quantidade efetivamente consumida em ml. A quantidade preparada não será solicitada, pois foi considerada desnecessária.
 - Histórico de mamadas com filtro por bebê e visão conjunta.
-- Possibilidade de registrar a mamada do segundo bebê em seguida ou posteriormente.
+- Após concluir a mamada de um bebê, oferecer um atalho opcional e visível para iniciar o registro do outro bebê.
+- Esse atalho nunca será obrigatório: a mãe poderá ignorá-lo e registrar o outro bebê somente quando ele realmente mamar, mesmo que seja muitos minutos depois.
+- Cada bebê terá seu próprio horário e sua própria quantidade consumida; os registros não serão vinculados como se precisassem acontecer juntos.
 - **Salvamento automático como rascunho:** enquanto a mãe preenche uma mamada, o aplicativo salva automaticamente as informações já inseridas, sem exigir que ela aperte um botão.
 - Se a mãe precisar interromper o registro para atender o outro bebê ou resolver algo, poderá voltar e continuar de onde parou.
 - O rascunho deve permanecer identificado para evitar confusão entre Rodrigo e Rafael e não pode ser confundido com uma mamada já concluída.
@@ -260,6 +262,7 @@ Revisar segurança, privacidade, backup, acessibilidade, instalação e instruç
 - O campo de observação de fraldas será mantido como opcional.
 - Hora do Mama terá fluxo simplificado e salvamento automático como rascunho, permitindo interromper e continuar um registro sem perder os dados preenchidos; não será necessário apertar um botão para pausar.
 - Será registrada somente a quantidade consumida, individualmente para cada bebê; não haverá campo de quantidade preparada.
+- Ao concluir uma mamada, o atalho para registrar o outro bebê será opcional; os bebês podem mamar em horários diferentes e independentes.
 - As configurações de temas do original serão mantidas: Clássico, Azul sereno, Rosa suave e Natural.
 - O projeto deve priorizar facilidade de uso no celular.
 
