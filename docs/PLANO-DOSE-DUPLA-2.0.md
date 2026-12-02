@@ -33,6 +33,9 @@ Princípios de experiência:
 - Registrar somente a quantidade efetivamente consumida em ml. A quantidade preparada não será solicitada, pois foi considerada desnecessária.
 - Histórico de mamadas com filtro por bebê e visão conjunta.
 - Possibilidade de registrar a mamada do segundo bebê em seguida ou posteriormente.
+- **Salvamento automático como rascunho:** enquanto a mãe preenche uma mamada, o aplicativo salva automaticamente as informações já inseridas, sem exigir que ela aperte um botão.
+- Se a mãe precisar interromper o registro para atender o outro bebê ou resolver algo, poderá voltar e continuar de onde parou.
+- O rascunho deve permanecer identificado para evitar confusão entre Rodrigo e Rafael e não pode ser confundido com uma mamada já concluída.
 - Melhorar o fluxo para começar diretamente o registro, sem etapas desnecessárias.
 - Validar que a quantidade consumida seja um valor numérico válido.
 - Manter registros individuais: o que Rodrigo consumiu e o que Rafael consumiu não deve ser confundido.
@@ -206,7 +209,7 @@ Cada uma dessas frentes precisa de descoberta, validação de utilidade, modera�
 ## 6. Proposta de organização das telas
 
 1. **Início:** atalhos para os módulos, últimos registros e lembretes próximos.
-2. **Mamadas:** iniciar mamada, selecionar bebê, quantidade preparada/consumida e histórico.
+2. **Mamadas:** iniciar mamada, selecionar bebê, quantidade consumida, salvamento automático de rascunho e histórico.
 3. **Fraldas:** bebê, Xixi/Cocô/Ambos, horário, observação e histórico.
 4. **Sono:** início, término, duração e histórico.
 5. **Medicações:** bebê, nome do remédio, horário e histórico.
@@ -255,7 +258,7 @@ Revisar segurança, privacidade, backup, acessibilidade, instalação e instruç
 - O novo aplicativo manterá todas as funcionalidades do original.
 - Fraldas terá obrigatoriamente as opções **Xixi, Cocô e Ambos**.
 - O campo de observação de fraldas será mantido como opcional.
-- Hora do Mama terá fluxo simplificado e permitirá pausar e continuar um registro sem perder os dados preenchidos.
+- Hora do Mama terá fluxo simplificado e salvamento automático como rascunho, permitindo interromper e continuar um registro sem perder os dados preenchidos; não será necessário apertar um botão para pausar.
 - Será registrada somente a quantidade consumida, individualmente para cada bebê; não haverá campo de quantidade preparada.
 - As configurações de temas do original serão mantidas: Clássico, Azul sereno, Rosa suave e Natural.
 - O projeto deve priorizar facilidade de uso no celular.
