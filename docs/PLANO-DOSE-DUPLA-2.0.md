@@ -30,13 +30,11 @@ Princípios de experiência:
 ### 2.2 Mamadas / Hora do Mama
 - Escolher qual bebê vai mamar.
 - Registrar data e horário.
-- Registrar quantidade de leite preparada em ml.
-- Registrar quantidade efetivamente consumida em ml.
+- Registrar somente a quantidade efetivamente consumida em ml. A quantidade preparada não será solicitada, pois foi considerada desnecessária.
 - Histórico de mamadas com filtro por bebê e visão conjunta.
 - Possibilidade de registrar a mamada do segundo bebê em seguida ou posteriormente.
 - Melhorar o fluxo para começar diretamente o registro, sem etapas desnecessárias.
-- Quantidade preparada sugerida inicialmente: **180 ml**, sempre editável.
-- Validar que os valores sejam numéricos e que o consumo não ultrapasse a quantidade preparada.
+- Validar que a quantidade consumida seja um valor numérico válido.
 - Manter registros individuais: o que Rodrigo consumiu e o que Rafael consumiu não deve ser confundido.
 
 ### 2.3 Fraldas
@@ -257,9 +255,8 @@ Revisar segurança, privacidade, backup, acessibilidade, instalação e instruç
 - O novo aplicativo manterá todas as funcionalidades do original.
 - Fraldas terá obrigatoriamente as opções **Xixi, Cocô e Ambos**.
 - O campo de observação de fraldas será mantido como opcional.
-- Hora do Mama terá fluxo simplificado.
-- A quantidade inicial sugerida para leite preparado será **180 ml**, editável.
-- A quantidade consumida será registrada individualmente para cada bebê.
+- Hora do Mama terá fluxo simplificado e permitirá pausar e continuar um registro sem perder os dados preenchidos.
+- Será registrada somente a quantidade consumida, individualmente para cada bebê; não haverá campo de quantidade preparada.
 - As configurações de temas do original serão mantidas: Clássico, Azul sereno, Rosa suave e Natural.
 - O projeto deve priorizar facilidade de uso no celular.
 
