@@ -67,4 +67,4 @@ history=function(){oldHistory();bindRecordActions()};
 $(".module").forEach(b=>b.onclick=()=>({feeding,diapers,sleep,meds,health,notes,profile,reminders:remindersPage,vaccines,documents:documentsPage}[b.dataset.page])());
 $("#settingsBtn").onclick=settings;$("#settingsNav").onclick=settings;$("#homeBtn").onclick=showHome;$("#historyBtn").onclick=history;$("#allHistory").onclick=history;
 applyTheme();renderRecent();if(prefs.motherName)$("#app .eyebrow").textContent="BEM-VINDA, "+prefs.motherName.toUpperCase();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Service worker desativado na prévia para evitar conflito com o cache da versão principal.
