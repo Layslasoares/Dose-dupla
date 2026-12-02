@@ -17,9 +17,41 @@ function add(type,data){s.records.unshift(Object.assign({id:String(Date.now()+Ma
 function title(r){return ({Mamadas:"🍼 Mamada",Fraldas:"🧷 Fralda",Sono:"🌙 Sono",Medicações:"💊 Medicação","Saúde e consultas":"🩺 Saúde/consulta",Anotações:"📝 Anotação"})[r.type]||r.type}
 function detail(r){return r.type==="Mamadas"?r.ml+" ml consumidos":r.type==="Fraldas"?r.kind+(r.note?" · "+r.note:""):r.type==="Sono"?"Início "+datefmt(r.start)+(r.end?" · Fim "+datefmt(r.end):" · em andamento"):r.type==="Medicações"?r.med+" · "+r.time:r.type==="Anotações"?r.text:(r.label||r.name||"")+(r.notes?" · "+r.notes:"")}
 function card(r){return '<div class="record"><strong>'+title(r)+' · '+esc(r.child?name(r.child):"Os dois")+'</strong><small>'+datefmt(r.when||r.created)+'</small><div class="detail">'+esc(detail(r))+'</div><button class="textbtn" data-edit="'+r.id+'">Editar</button><button class="textbtn" data-del="'+r.id+'">Excluir</button></div>'}
-function actions(){ $$("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Excluir este registro?")){s.records=s.records.filter(r=>r.id!==b.dataset.del);save();history()}});$$("[data-edit]").forEach(b=>b.onclick=()=>editRecord(b.dataset.edit))}
-document.addEventListener("click",e=>{const del=e.target.closest("[data-del]");if(del){e.preventDefault();if(confirm("Excluir este registro?")){s.records=s.records.filter(r=>r.id!==del.dataset.del);save();history()}return}const edit=e.target.closest("[data-edit]");if(edit){e.preventDefault();editRecord(edit.dataset.edit)}});
-function editRecord(id){let r=s.records.find(x=>x.id===id);if(!r)return;let key=r.type==="Mamadas"?"ml":r.type==="Fraldas"?"kind":r.type==="Medicações"?"med":r.type==="Anotações"?"text":r.type==="Saúde e consultas"?"label":"notes";let val=prompt("Edite a informação principal:",r[key]||"");if(val===null)return;if(key==="ml"){let n=Number(val.replace(",","."));if(!Number.isFinite(n)||n<0)return toast("Quantidade inválida.");r[key]=n}else r[key]=val;r.updated=now();save();history();toast("Registro atualizado.")}
+function actions(){}
+function field(label,key,value,type="text",extra=""){return '<div class="field"><label>'+label+'</label><input id="edit-'+key+'" type="'+type+'" value="'+esc(value??"")+'" '+extra+'></div>'}
+function editRecord(id){
+ let r=s.records.find(x=>x.id===id);if(!r)return;
+ let fields="";
+ if(r.type==="Mamadas")fields=field("Quantidade consumida (ml)","ml",r.ml,"number",'min="0" inputmode="decimal"');
+ else if(r.type==="Fraldas")fields='<div class="field"><label>Tipo de fralda</label><select id="edit-kind">'+["Xixi","Cocô","Ambos"].map(x=>'<option '+(r.kind===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>'+field("Observação","note",r.note);
+ else if(r.type==="Sono")fields=field("Início do sono","start",r.start,"datetime-local")+field("Fim do sono","end",r.end,"datetime-local");
+ else if(r.type==="Medicações")fields=field("Nome do remédio","med",r.med)+field("Horário","time",r.time,"time");
+ else if(r.type==="Saúde e consultas")fields=field("Consulta ou registro","label",r.label)+field("Data e horário","when",r.when,"datetime-local")+'<div class="field"><label>Observações</label><textarea id="edit-notes">'+esc(r.notes||"")+'</textarea></div>';
+ else if(r.type==="Anotações")fields='<div class="field"><label>Anotação</label><textarea id="edit-text">'+esc(r.text||"")+'</textarea></div>';
+ let childField='<div class="field"><label>Bebê</label><select id="edit-child">'+(r.type==="Anotações"?'<option value="">Os dois</option>':"")+s.children.map(c=>'<option value="'+c.id+'" '+(r.child===c.id?"selected":"")+'>'+esc(c.name)+'</option>').join("")+'</select></div>';
+ if(r.type==="Mamadas"||r.type==="Fraldas"||r.type==="Sono"||r.type==="Medicações"||r.type==="Saúde e consultas"||r.type==="Anotações")fields=childField+fields;
+ if(r.type==="Mamadas"||r.type==="Fraldas")fields+=field("Data e horário","when",r.when||r.created,"datetime-local");
+ const overlay=document.createElement("div");overlay.className="dd-modal";overlay.innerHTML='<section class="dd-dialog" role="dialog" aria-modal="true" aria-labelledby="dd-title"><h2 id="dd-title">Editar '+esc(title(r).replace(/^.*? /,""))+'</h2><p>Altere as informações e salve.</p>'+fields+'<div class="dd-actions"><button type="button" class="btn secondary" id="dd-cancel">Cancelar</button><button type="button" class="btn" id="dd-save">Salvar alterações</button></div></section>';
+ document.body.appendChild(overlay);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove()});
+ overlay.querySelector("#dd-cancel").onclick=()=>overlay.remove();
+ overlay.querySelector("#dd-save").onclick=()=>{
+  if($("#edit-child"))r.child=$("#edit-child").value||null;
+  if(r.type==="Mamadas"){let v=$("#edit-ml").value;if(v===""||!Number.isFinite(Number(v))||Number(v)<0)return toast("Informe uma quantidade válida.");r.ml=Number(v);r.when=$("#edit-when").value}
+  else if(r.type==="Fraldas"){r.kind=$("#edit-kind").value;r.note=$("#edit-note").value;r.when=$("#edit-when").value}
+  else if(r.type==="Sono"){r.start=$("#edit-start").value;r.end=$("#edit-end").value;r.when=r.start;if(r.end&&r.end<r.start)return toast("Confira o horário final.")}
+  else if(r.type==="Medicações"){if(!$("#edit-med").value.trim())return toast("Informe o nome do remédio.");r.med=$("#edit-med").value.trim();r.time=$("#edit-time").value}
+  else if(r.type==="Saúde e consultas"){if(!$("#edit-label").value.trim())return toast("Informe o registro.");r.label=$("#edit-label").value.trim();r.when=$("#edit-when").value;r.notes=$("#edit-notes").value}
+  else if(r.type==="Anotações"){if(!$("#edit-text").value.trim())return toast("Escreva uma anotação.");r.text=$("#edit-text").value}
+  r.updated=now();save();overlay.remove();if(!$("#page").classList.contains("hidden")){let h=$("#page h1")?.textContent;if(h==="Histórico")history();else if(h==="Hora do Mama")feeding();else if(h==="Fraldas")diapers();else if(h==="Sono")sleep();else if(h==="Medicações")meds();else if(h==="Saúde e consultas")health();else if(h==="Anotações")notes();}recent();toast("Registro atualizado.");
+ };
+}
+function deleteRecord(id){
+ let r=s.records.find(x=>x.id===id);if(!r)return;
+ const overlay=document.createElement("div");overlay.className="dd-modal";overlay.innerHTML='<section class="dd-dialog" role="alertdialog" aria-modal="true"><h2>Excluir registro?</h2><p>Este registro será removido do histórico. Essa ação não pode ser desfeita.</p><div class="dd-actions"><button type="button" class="btn secondary" id="dd-cancel">Cancelar</button><button type="button" class="btn danger" id="dd-confirm">Excluir</button></div></section>';
+ document.body.appendChild(overlay);overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove()});overlay.querySelector("#dd-cancel").onclick=()=>overlay.remove();overlay.querySelector("#dd-confirm").onclick=()=>{s.records=s.records.filter(x=>x.id!==id);save();overlay.remove();let h=$("#page h1")?.textContent;if(h==="Histórico")history();else if(h==="Hora do Mama")feeding();else if(h==="Fraldas")diapers();else if(h==="Sono")sleep();else if(h==="Medicações")meds();else if(h==="Saúde e consultas")health();else if(h==="Anotações")notes();recent();toast("Registro excluído.")};
+}
+document.addEventListener("click",e=>{const del=e.target.closest("[data-del]");if(del){e.preventDefault();deleteRecord(del.dataset.del);return}const edit=e.target.closest("[data-edit]");if(edit){e.preventDefault();editRecord(edit.dataset.edit)}});
 function recent(){let e=$("#recentList");if(e)e.innerHTML=s.records.slice(0,4).map(card).join("")||'<div class="muted">Seus registros aparecerão aqui.</div>';actions()}
 const mods=[["feeding","🍼","Hora do Mama","Horários e ml consumidos"],["diapers","🧷","Fraldas","Xixi, cocô e ambos"],["sleep","🌙","Sono","Início e fim"],["meds","💊","Medicações","Nome e horário"],["health","🩺","Saúde e consultas","Acompanhamento"],["notes","📝","Anotações","Registros pessoais"],["reminders","⏰","Lembretes","Compromissos"],["vaccines","💉","Vacinação","Caderneta dos bebês"]];
 function start(){ $("#babyBadges").innerHTML=s.children.map(c=>'<span>👶🏻 <b>'+esc(c.name)+'</b></span>').join("");$("#modules").innerHTML=mods.map(m=>'<button class="module" data-p="'+m[0]+'"><span class="emoji">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join("");$$("[data-p]").forEach(b=>b.onclick=()=>window[b.dataset.p]());}
